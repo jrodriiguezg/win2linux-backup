@@ -37,25 +37,40 @@ Full guide and architecture explanation on the blog: [Pending post link](https:/
 Edit the variables at the top of [`win2linux-backup.ps1`](./win2linux-backup.ps1):
 
 ```powershell
+# Set to $true to run in dry-run mode by default (no files copied or deleted)
 $ModoDryRun = $false
 
+# Local Windows folder you want to back up
 $RutaCarpetaOrigen = "C:\Datos"
+# Path to your WireGuard tunnel .conf file
 $RutaWireGuardConf = "C:\WireGuard\backup-tunnel.conf"
+# Path to the WireGuard executable on Windows
 $RutaWireGuardExe = "C:\Program Files\WireGuard\wireguard.exe"
 
+# Remote Linux server IP inside the WireGuard tunnel
 $ServidorIPWireGuard = "10.0.0.2"
+# Dedicated SSH user on the Linux server
 $UsuarioSSH = "backup_user"
+# SSH port on the Linux server
 $PuertoSSH = 22
 
+# Private SSH key path for manual runs (leave "" to use SSH agent or password)
 $RutaClaveSSH = "C:\Users\usuario\.ssh\id_ed25519_backup"
+# Dedicated private SSH key used when running as NT AUTHORITY\SYSTEM (Task Scheduler)
 $RutaClaveSSHSystem = "C:\ProgramData\win2linux-backup\id_ed25519_backup"
+# Local log file path for script output and errors
 $RutaArchivoLog = "C:\Logs\win2linux-backup.log"
 
+# Destination directory on the remote Linux server
 $RutaDestinoServidor = "/mnt/backups"
+# File patterns to exclude from the backup (e.g., executables)
 $ExtensionesExcluidas = @("*.exe")
+# Remote ZIP compression level (1 = fastest, 6 = default, 9 = max/slowest)
 $NivelCompresionZip = 1
 
+# Seconds to wait after starting the WireGuard tunnel before pinging
 $SegundosEsperaTunel = 5
+# Number of ping retries before aborting the backup
 $ReintentosPing = 5
 ```
 
