@@ -1,0 +1,12 @@
+# WireGuard profiles and private keys
+*.conf
+*.key
+id_ed25519*
+*.pem
+*.ppk
+
+# Logs and local backups
+*.log
+*.zip
+*.txt
+_bck_staging_*
